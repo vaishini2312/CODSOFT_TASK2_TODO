@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111d">
+  <meta name="description" content="TaskFlow helps you plan your day, manage tasks, and keep your goals on track.">
+  <title>TaskFlow — Plan your day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark"><i data-lucide="check-check"></i></span>
+        <span class="brand-name">Task<span>Flow</span><small>Plan your day. Achieve your goals.</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav">
+        <button class="nav-link" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-link active" data-view="all"><i data-lucide="list-todo"></i><span>All Tasks</span><span class="nav-count" id="all-count">0</span></button>
+        <button class="nav-link" data-view="today"><i data-lucide="sun"></i><span>My Day</span></button>
+        <button class="nav-link" data-view="upcoming"><i data-lucide="calendar-days"></i><span>Upcoming</span></button>
+        <button class="nav-link" data-view="completed"><i data-lucide="circle-check"></i><span>Completed</span></button>
+      </nav>
+
+      <div class="sidebar-label category-label">CATEGORIES <button id="add-category-filter" class="icon-button tiny" aria-label="Show category filter"><i data-lucide="plus"></i></button></div>
+      <nav class="category-nav" id="category-nav" aria-label="Filter by category"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="focus-card">
+          <div class="focus-icon"><i data-lucide="sparkles"></i></div>
+          <strong>Make today count</strong>
+          <p>Small steps add up to big things.</p>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span class="theme-icon"><i data-lucide="moon"></i></span>
+          <span id="theme-label">Dark appearance</span>
+          <span class="toggle-track" aria-hidden="true"><span></span></span>
+        </button>
+        <div class="sidebar-credit"><span class="online-dot"></span> Your tasks are saved on this device</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header">
+        <a class="brand compact-brand" href="#"><span class="brand-mark"><i data-lucide="check-check"></i></span><span class="brand-name">Task<span>Flow</span></span></a>
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR PERSONAL WORKSPACE</p>
+            <h1 id="welcome-title">Good day<span class="wave"> ✦</span></h1>
+            <p class="welcome-subtitle">A little progress each day adds up to big results.</p>
+          </div>
+          <button class="button button-primary add-task-button" id="open-task-modal"><i data-lucide="plus"></i><span>Add new task</span></button>
+        </section>
+
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card stat-total">
+            <div class="stat-top"><span class="stat-icon"><i data-lucide="layers-2"></i></span><span class="stat-caption">ALL TIME</span></div>
+            <div class="stat-number" id="total-stat">0</div><div class="stat-label">Total tasks</div>
+            <span class="stat-decoration"></span>
+          </article>
+          <article class="stat-card stat-done">
+            <div class="stat-top"><span class="stat-icon"><i data-lucide="circle-check"></i></span><span class="stat-caption">NICE WORK</span></div>
+            <div class="stat-number" id="completed-stat">0</div><div class="stat-label">Completed</div>
+            <span class="stat-decoration"></span>
+          </article>
+          <article class="stat-card stat-pending">
+            <div class="stat-top"><span class="stat-icon"><i data-lucide="clock-3"></i></span><span class="stat-caption">IN PROGRESS</span></div>
+            <div class="stat-number" id="pending-stat">0</div><div class="stat-label">Pending</div>
+            <span class="stat-decoration"></span>
+          </article>
+          <article class="stat-card stat-progress">
+            <div class="stat-top"><span class="stat-icon"><i data-lucide="chart-no-axes-column-increasing"></i></span><span class="stat-caption">YOUR MOMENTUM</span></div>
+            <div class="progress-stat-line"><span class="stat-number" id="percent-stat">0%</span><span class="progress-note">complete</span></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="progress-foot"><span>Overall progress</span><span id="progress-caption">Keep it going</span></div>
+          </article>
+        </section>
+
+        <section class="tasks-panel" aria-labelledby="task-list-title">
+          <div class="tasks-heading">
+            <div>
+              <p class="eyebrow">YOUR TASKS</p>
+              <h2 id="task-list-title">All Tasks <span class="heading-count" id="visible-count">0</span></h2>
+            </div>
+            <div class="task-tools">
+              <label class="search-box">
+                <i data-lucide="search"></i>
+                <input type="search" id="task-search" placeholder="Search tasks..." aria-label="Search tasks by title or description">
+                <kbd>/</kbd>
+              </label>
+              <button class="button button-outline toolbar-add" id="toolbar-add"><i data-lucide="plus"></i><span>Add task</span></button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks by status">
+              <button class="filter-tab active" data-status="all">All</button>
+              <button class="filter-tab" data-status="pending">Pending</button>
+              <button class="filter-tab" data-status="completed">Completed</button>
+            </div>
+            <div class="select-filters">
+              <label class="select-wrap"><i data-lucide="flag"></i>
+                <select id="priority-filter" aria-label="Filter by priority">
+                  <option value="all">All priorities</option>
+                  <option value="high">High priority</option>
+                  <option value="medium">Medium priority</option>
+                  <option value="low">Low priority</option>
+                </select>
+              </label>
+              <label class="select-wrap category-select-wrap"><i data-lucide="folder"></i>
+                <select id="category-filter" aria-label="Filter by category">
+                  <option value="all">All categories</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-art"><i data-lucide="clipboard-check"></i></div>
+            <h3 id="empty-title">Your day is a blank canvas</h3>
+            <p id="empty-description">Add a task to get started and make today count.</p>
+            <button class="button button-primary" id="empty-add"><i data-lucide="plus"></i>Add your first task</button>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>Made for a more focused you.</span><span>TaskFlow <span class="footer-dot">•</span> Stay on track</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="task-modal" hidden>
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="modal-title">Create a task</h2></div>
+        <button class="icon-button close-modal" id="close-task-modal" aria-label="Close dialog"><i data-lucide="x"></i></button>
+      </div>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id">
+        <label class="form-field"><span>Task title <b>*</b></span><input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Prepare project presentation" required></label>
+        <label class="form-field"><span>Description <small>OPTIONAL</small></span><textarea id="task-description" name="description" rows="3" maxlength="500" placeholder="Add a few details to help you get started..."></textarea></label>
+        <div class="form-grid">
+          <label class="form-field"><span>Category</span><select id="task-category" name="category"><option>Personal</option><option>Work</option><option>Study</option><option>Projects</option><option>Other</option></select></label>
+          <label class="form-field"><span>Priority</span><select id="task-priority" name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label>
+        </div>
+        <label class="form-field"><span>Due date <small>OPTIONAL</small></span><input id="task-due-date" name="dueDate" type="date"></label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="modal-actions"><button class="button button-ghost" type="button" id="cancel-task">Cancel</button><button class="button button-primary" type="submit" id="save-task-button"><i data-lucide="plus"></i><span>Create task</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
